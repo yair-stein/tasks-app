@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ניהול רשימות ומשימות</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <header><h1>המנהל האישי שלי</h1></header>
+        <div class="card">
+            <div id="step-1">
+                <h2>איזו רשימה נפתח היום?</h2>
+                <div class="form-group">
+                    <label for="task-type">בחר רשימה קיימת או הקלד שם לרשימה חדשה:</label>
+                    <input list="existing-types-list" id="task-type" placeholder="למשל: יומי, קניות..." autocomplete="off">
+                    <datalist id="existing-types-list"></datalist>
+                </div>
+                <div class="button-group">
+                    <button class="primary" onclick="openWorkboard()">פתח לוח עבודה</button>
+                    <button class="ghost" onclick="location.href='index.html'">חזרה</button>
+                </div>
+            </div>
+
+            <div id="workboard" class="hidden">
+                <div class="board-header">
+                    <h2 id="boardTitle"></h2>
+                    <div class="board-actions">
+                        <button class="primary" onclick="openAddTaskForm()">+ הוסף משימה</button>
+                        <button class="ghost" onclick="backToStep1()">🔄 החלף רשימה</button>
+                        <button class="ghost" onclick="location.href='index.html'">דף הבית</button>
+
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>משימה</th><th>תיאור</th><th>חשיבות</th><th>סטטוס</th><th>פעולות</th></tr>
+                        </thead>
+                        <tbody id="preview-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="step-2" class="hidden">
+                <h2 id="formTitle">הוספת משימה</h2>
+                <input type="hidden" id="editingId">
+                <p>רשימה: <strong id="displayType"></strong></p>
+                <div class="form-group">
+                    <label>כותרת:</label>
+                    <input id="title" type="text" placeholder="מה צריך לעשות?">
+                </div>
+                <div class="form-group">
+                    <label>תיאור:</label>
+                    <textarea id="desc" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>חשיבות:</label>
+                        <select id="priority">
+                            <option value="1">1 - נמוכה</option>
+                            <option value="2">2 - בינונית</option>
+                            <option value="3" selected>3 - גבוהה</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>סטטוס:</label>
+                        <select id="status">
+                            <option value="ממתין">ממתין</option>
+                            <option value="בביצוע">בביצוע</option>
+                            <option value="הושלם">הושלם</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="primary" onclick="saveTask()">שמור משימה</button>
+                    <button class="ghost" onclick="closeForm()">חזרה ללוח</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="add_logic.js"></script>
+    <script>window.closeForm = () => { document.getElementById('step-2').classList.add('hidden'); document.getElementById('workboard').classList.remove('hidden'); };</script>
+</body>
+</html>

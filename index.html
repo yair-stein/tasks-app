@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ניהול אישי - דף הבית</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <header>
+            <h1>המרכז האישי</h1>
+        </header>
+
+        <div class="grid-menu">
+            <button class="btn create-btn" onclick="location.href='add_task.html'">משימה חדשה</button>
+            <button class="btn create-btn" onclick="location.href='add_list.html'">רשימה חדשה</button>
+            <button class="btn create-btn" onclick="location.href='add_note.html'">פתק חדש</button>
+
+            <button class="btn view-btn" onclick="location.href='view_tasks.html'">כל המשימות</button>
+            <button class="btn view-btn" onclick="location.href='view_lists.html'">כל הרשימות</button>
+            <button class="btn view-btn" onclick="location.href='view_notes.html'">כל הפתקים</button>
+        </div>
+
+        <footer>
+            <p id="quote-text"></p>
+        </footer>
+    </div>
+
+    <script src="view_logic.js"></script>
+</body>
+</html>

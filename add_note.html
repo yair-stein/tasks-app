@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>הפתקים שלי</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* עיצוב מיוחד לריבועי הפתקים */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .note-square {
+            background-color: var(--input-bg);
+            padding: 20px;
+            border-radius: 16px;
+            min-height: 160px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .note-square:hover { transform: translateY(-5px); }
+        .note-date { font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-bottom: 8px; }
+        .note-text { font-size: 1rem; color: white; white-space: pre-wrap; flex-grow: 1; line-height: 1.5; }
+        
+        .delete-btn-note {
+            position: absolute; bottom: 10px; left: 10px;
+            background: rgba(0,0,0,0.2); border: none; color: #ef4444; 
+            width: 30px; height: 30px; border-radius: 50%;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+        .delete-btn-note:hover { background: #ef4444; color: white; }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <header><h1>מחברת הפתקים</h1></header>
+        <div class="card">
+            
+            <div id="step-1">
+                <h2>איזו מחברת נפתח היום? 📔</h2>
+                <div class="form-group">
+                    <label>בחר נושא קיים או הקלד חדש:</label>
+                    <input list="existing-notes-list" id="note-subject" placeholder="למשל: רעיונות, ציטוטים, תזכורות..." autocomplete="off">
+                    <datalist id="existing-notes-list"></datalist>
+                </div>
+                <div class="button-group">
+                    <button class="primary" onclick="openWorkboard()">פתח מחברת</button>
+                    <button class="ghost" onclick="location.href='index.html'">חזרה</button>
+                </div>
+            </div>
+
+            <div id="workboard" class="hidden">
+                <div class="board-header">
+                    <h2 id="boardTitle"></h2>
+                    <div class="board-actions">
+                        <button class="primary" onclick="openAddNoteForm()">+ פתק חדש</button>
+                        <button class="ghost" onclick="backToStep1()">🔄 החלף נושא</button>
+                        <button class="ghost" onclick="location.href='index.html'">דף הבית</button>
+                    </div>
+                </div>
+                
+                <div id="notes-container" class="notes-grid"></div>
+            </div>
+
+            <div id="step-2" class="hidden">
+                <h2 id="formTitle">כתיבת פתק</h2>
+                <input type="hidden" id="editingId">
+                <p>נושא: <strong id="displaySubject"></strong></p>
+                
+                <div class="form-group">
+                    <textarea id="noteContent" rows="8" placeholder="מה עובר לך בראש?..." style="font-size: 1.1rem; resize: none;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>צבע הפתק:</label>
+                    <div class="color-picker" style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <label><input type="radio" name="noteColor" value="#334155" checked> ⚫ רגיל</label>
+                        <label><input type="radio" name="noteColor" value="#0f766e"> 🌿 ירוק</label>
+                        <label><input type="radio" name="noteColor" value="#be123c"> 🌹 אדום</label>
+                        <label><input type="radio" name="noteColor" value="#7e22ce"> 🔮 סגול</label>
+                        <label><input type="radio" name="noteColor" value="#c2410c"> 🍊 כתום</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="primary" onclick="saveNote()">שמור בלוח</button>
+                    <button class="ghost" onclick="closeForm()">חזרה ללוח</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="notes_logic.js"></script>
+    <script>
+        window.closeForm = () => { 
+            document.getElementById('step-2').classList.add('hidden'); 
+            document.getElementById('workboard').classList.remove('hidden'); 
+        };
+    </script>
+</body>
+</html>

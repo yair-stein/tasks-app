@@ -1,0 +1,346 @@
+/* --- style.css: עיצוב Dark Glass Modern --- */
+
+/* 1. משתנים וצבעים (ערכת נושא כהה) */
+:root {
+    --bg-dark: #0f172a;       /* כחול לילה עמוק */
+    --card-bg: #1e293b;       /* רקע כרטיסיות */
+    --input-bg: #334155;      /* רקע שדות קלט */
+    --text-main: #f1f5f9;     /* לבן בוהק לטקסט */
+    --text-muted: #94a3b8;    /* אפור לטקסט משני */
+    
+    /* צבעי דגש ניאוניים */
+    --accent-primary: #818cf8; /* סגול אינדיגו - לפעולות ראשיות */
+    --accent-success: #34d399; /* ירוק מנטה - להצלחה/בוצע */
+    --accent-danger: #f87171;  /* אדום רך - למחיקה/דחוף */
+    --accent-warning: #fbbf24; /* צהוב ענבר - לבביצוע */
+}
+
+/* 2. הגדרות בסיס */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Assistant', sans-serif;
+    background-color: var(--bg-dark);
+    /* רקע משוכלל עם גריד עדין ונקודות אור */
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(129, 140, 248, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(52, 211, 153, 0.1) 0px, transparent 50%);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* יישור למעלה כדי לאפשר גלילה נוחה */
+    padding-top: 40px;
+    direction: rtl;
+}
+
+.main-container {
+
+    width: 95%;
+
+    max-width: 800px;
+
+    margin: 20px auto;
+
+}
+
+header h1 {
+    /* טקסט עם מעבר צבעים (Gradient Text) */
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-success));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 800;
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+}
+
+/* 3. כרטיס ראשי (Glassmorphism) */
+.card {
+    background: rgba(30, 41, 59, 0.7); /* שקיפות */
+    backdrop-filter: blur(12px);         /* אפקט טשטוש מאחור */
+    border: 1px solid rgba(255, 255, 255, 0.1); /* מסגרת דקיקה */
+    padding: 30px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* 4. תפריט רשת (התיקון ל-3 עמודות) */
+.grid-menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* בנייד: 2 עמודות */
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* במסכים בינוניים ומעלה (טאבלט/מחשב) - עבור ל-3 עמודות */
+@media (min-width: 600px) {
+    .grid-menu {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* עיצוב הכפתורים הריבועיים בדף הבית */
+.btn {
+    aspect-ratio: 1 / 1; /* מוודא שזה ריבוע */
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: var(--input-bg);
+    color: var(--text-main);
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--accent-primary);
+    box-shadow: 0 10px 20px rgba(129, 140, 248, 0.2);
+    background: #1e293b;
+}
+
+/* צבעים ספציפיים לכפתורי הבית (אופציונלי - נותן להם גוון עדין) */
+.create-btn { border-bottom: 3px solid var(--accent-primary); }
+.view-btn { border-bottom: 3px solid var(--accent-success); }
+
+
+/* 5. טפסים ושדות קלט */
+.form-group {
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+input[type="text"], 
+input[list],
+textarea, 
+select {
+    width: 100%;
+    padding: 14px;
+    background: var(--input-bg);
+    border: 2px solid transparent; /* אין גבול רגיל, רק בפוקוס */
+    border-radius: 12px;
+    color: white;
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent-primary); /* גבול זוהר בפוקוס */
+    background: #0f172a;
+    box-shadow: 0 0 0 4px rgba(129, 140, 248, 0.1);
+}
+
+/* 6. טבלאות מודרניות */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: right;
+}
+
+th, td {
+    padding: 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+th {
+    background-color: rgba(0,0,0,0.3);
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+tr:hover td {
+    background-color: rgba(255,255,255,0.02);
+}
+
+/* שורה שהושלמה (ויזואליזציה של מחיקה) */
+.task-done {
+    opacity: 0.5;
+}
+.task-done td {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+/* 7. כפתורים ופעולות (Action Bar & Main Buttons) */
+
+/* קבוצת כפתורים ראשית */
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.primary {
+    background: linear-gradient(135deg, var(--accent-primary), #6366f1);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+.primary:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+.ghost {
+    background: transparent;
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary);
+    padding: 12px 30px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.ghost:hover { background: rgba(129, 140, 248, 0.1); }
+
+
+/* סרגל פעולות (מסננים וניקוי) */
+.action-bar {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    justify-content: center; /* מירכוז */
+    flex-wrap: wrap;
+}
+
+.btn-sm {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: white;
+    transition: 0.2s;
+    background: var(--input-bg);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-sm:hover { filter: brightness(1.2); transform: translateY(-2px); }
+
+/* צבעים ספציפיים לכפתורי הפעולה */
+.btn-sm.sort { background-color: var(--accent-primary); } /* סינון חכם */
+.btn-sm.reset { background-color: var(--input-bg); border: 1px solid rgba(255,255,255,0.2); } /* איפוס */
+.btn-sm.clean-done { background-color: rgba(52, 211, 153, 0.2); color: var(--accent-success); border: 1px solid var(--accent-success); } /* נקה שבוצע */
+.btn-sm.clean-todo { background-color: rgba(251, 191, 36, 0.2); color: var(--accent-warning); border: 1px solid var(--accent-warning); } /* נקה פעילות */
+.btn-sm.del-all { background-color: rgba(248, 113, 113, 0.2); color: var(--accent-danger); border: 1px solid var(--accent-danger); } /* מחק הכל */
+
+
+/* 8. תגיות סטטוס וקטגוריות */
+
+/* צ'יפים של קטגוריות (למעלה) */
+.type-chips {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.chip {
+    padding: 8px 20px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--accent-primary);
+    border-radius: 25px;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: 0.3s;
+}
+.chip:hover { background: var(--accent-primary); border-color: var(--accent-primary); }
+
+
+/* תגיות סטטוס בטבלה */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    min-width: 60px;
+    text-align: center;
+}
+
+.status-pending { background-color: rgba(148, 163, 184, 0.2); color: #cbd5e1; } /* ממתין - אפור */
+.status-progress { background-color: rgba(251, 191, 36, 0.2); color: #fbbf24; } /* בביצוע - צהוב */
+.status-completed { background-color: rgba(52, 211, 153, 0.2); color: #34d399; } /* הושלם - ירוק */
+
+/* כפתורי פעולה בתוך הטבלה (אייקונים) */
+.btn-action {
+    background: transparent;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: 0.2s;
+    color: var(--text-muted);
+}
+.btn-action:hover { transform: scale(1.2); color: white; }
+.btn-action.work:hover { color: var(--accent-warning); }
+.btn-action.done:hover { color: var(--accent-success); }
+
+
+/* 9. אלמנטים מוסתרים ופוטר */
+.hidden { display: none !important; }
+
+footer {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    opacity: 0.6;
+    font-style: italic;
+}
+
+/* התאמה למובייל */
+@media (max-width: 600px) {
+    .btn { font-size: 0.9rem; padding: 15px; }
+    th, td { padding: 12px; font-size: 0.9rem; }
+    .card { padding: 20px; }
+    header h1 { font-size: 2rem; }
+}

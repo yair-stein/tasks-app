@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>כל המשימות</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main-container">
+        <header><h1>ניהול משימות</h1></header>
+        <div id="category-chips" class="type-chips"></div>
+        <div id="view-board" class="card hidden">
+            <div class="board-header">
+                <div>
+                    <h2 id="active-category-name" style="margin-bottom: 5px;"></h2>
+                    <div id="task-stats" style="font-size: 0.9em; color: #666; margin-bottom: 10px;"></div>
+                </div>
+            <div class="action-bar">
+    <button class="btn-sm sort" onclick="applySmartSort()">⚡ סינון חכם</button>
+    <button class="btn-sm reset" onclick="resetAllToPending()">🔄 איפוס</button>
+    
+    <button class="btn-sm clean-done" onclick="deleteCompletedTasks()">✨ נקה שבוצעו</button>
+    <button class="btn-sm clean-todo" onclick="deleteActiveTasks()">🧹 נקה פעילות</button>
+    
+    <button class="btn-sm del-all" onclick="deleteAllTasksInList()">🗑️ מחק הכל</button>
+</div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th width="40">V</th><th>משימה</th><th>תיאור</th><th>חשיבות</th><th>סטטוס</th><th>פעולה</th></tr></thead>
+                    <tbody id="view-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="button-group">
+            <button class="primary" onclick="location.href='add_task.html'">+ הוסף משימה</button>
+            <button class="ghost" onclick="location.href='index.html'">דף הבית</button>
+        </div>
+    </div>
+    <script src="view_logic.js"></script>
+</body>
+</html>
